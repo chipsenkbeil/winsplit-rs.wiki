@@ -1,5 +1,19 @@
 For the winsplit library, we are following the updated 2008 rules, which are somewhat simpler than the pre-2008 parsing rules. Given that it is 2022, any modern software that would need to take advantage of Windows parameter parsing should be expected to abide by the modern rules given that Windows Vista was released in 2006.
 
+### C++ Rules
+
+These are the rules for parsing a command line passed by CreateProcess() to a program written in C/C++:
+
+1. Parameters are always separated by a space or tab (multiple spaces/tabs OK)
+2. If the parameter does not contain any spaces, tabs, or double quotes, then all the
+   characters in the parameter are accepted as is (there is no need to enclose the parameter in
+   double quotes).
+3. Enclose spaces and tabs in a double quoted part
+4. A double quoted part can be anywhere within a parameter
+5. 2n backslashes followed by a " produce n backslashes + start/end double quoted part
+6. 2n+1 backslashes followed by a " produce n backslashes + a literal quotation mark
+7. n backslashes not followed by a quotation mark produce n backslashes
+
 ### Parsing Examples
 
 Command-Line | argv[1] | Comment
